@@ -29,7 +29,7 @@ export default async function OG() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 70, fontWeight: 700, letterSpacing: -3, lineHeight: 1.05 }}>iOS apps for banks and telecoms,</div>
+          <div style={{ display: "flex", fontSize: 70, fontWeight: 700, letterSpacing: -3, lineHeight: 1.05 }}>Native iOS apps at scale,</div>
           <div style={{ display: "flex", marginTop: 6 }}>
             <div style={{ display: "flex", fontSize: 70, fontWeight: 700, letterSpacing: -3, lineHeight: 1.05, background: "#c6f06a", padding: "0 14px", marginLeft: -14, borderRadius: 10 }}>
               and the frameworks behind them.

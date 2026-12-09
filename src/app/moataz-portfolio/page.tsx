@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import Reveal from "@/components/ax/Reveal";
-import { aiNote, apps, caseNotes, earlierWork, education, experience, languages, moataz, sideProjects, toolbox } from "@/lib/moataz";
+import { aiWork, apps, caseNotes, earlierWork, education, experience, languages, moataz, sideProjects, toolbox } from "@/lib/moataz";
 import SduiDemo from "./SduiDemo";
 import "./moataz.css";
 
@@ -14,12 +14,12 @@ const text = Instrument_Sans({ subsets: ["latin"], variable: "--mz-text", displa
 
 const title = "Moataz Akram | Senior iOS Software Engineer";
 const description =
-  "Senior iOS engineer with 5+ years in Swift, SwiftUI and UIKit. iOS squad lead on NEO for Saudi National Bank, and built Server-Driven UI for My Vodafone UK.";
+  "Senior iOS engineer with 5+ years in Swift, SwiftUI and UIKit. iOS squad lead on NEO for Saudi National Bank, built Server-Driven UI for My Vodafone UK, and builds AI agents.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  keywords: ["Moataz Akram", "Senior iOS Engineer", "Swift", "SwiftUI", "UIKit", "Server-Driven UI", "iOS squad lead"],
+  keywords: ["Moataz Akram", "Senior iOS Engineer", "Swift", "SwiftUI", "UIKit", "Server-Driven UI", "iOS squad lead", "AI agents"],
   authors: [{ name: moataz.name, url: moataz.url }],
   alternates: { canonical: moataz.url },
   openGraph: { title, description, url: moataz.url, siteName: moataz.name, locale: "en_US", type: "profile" },
@@ -37,7 +37,7 @@ const jsonLd = {
     url: moataz.url,
     email: `mailto:${moataz.email}`,
     sameAs: [moataz.linkedin, moataz.github],
-    knowsAbout: ["iOS development", "Swift", "SwiftUI", "UIKit", "Server-Driven UI", "MVVM", "Clean Architecture"],
+    knowsAbout: ["iOS development", "Swift", "SwiftUI", "UIKit", "Server-Driven UI", "MVVM", "Clean Architecture", "AI agents"],
     homeLocation: { "@type": "Place", name: moataz.location },
   },
 };
@@ -47,6 +47,7 @@ const nav = [
   { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
+  { href: "#ai", label: "AI" },
 ];
 
 function Arrow() {
@@ -89,12 +90,12 @@ export default function MoatazPortfolio() {
               </div>
             </div>
             <h1>
-              I build iOS apps for banks and telecoms, and the <mark>frameworks behind them.</mark>
+              I build native iOS apps at scale, and the <mark>frameworks behind them.</mark>
             </h1>
             <p className="mz-lede">
-              Five years of native iOS in Swift, SwiftUI and UIKit. Today I lead the iOS squad on NEO, Saudi National
-              Bank&apos;s digital banking app. Before that I spent three and a half years on the My Vodafone apps for the
-              UK, Spain and Egypt.
+              Five years of native iOS in Swift, SwiftUI and UIKit, for banks and telecoms. Today I lead the iOS squad
+              on NEO, Saudi National Bank&apos;s digital banking app. Before that I spent three and a half years on the
+              My Vodafone apps for the UK, Spain and Egypt. I also build AI agents and work with AI coding tools.
             </p>
             <div className="mz-cta">
               <a href={`mailto:${moataz.email}`} className="mz-btn mz-btn-solid">
@@ -227,13 +228,35 @@ export default function MoatazPortfolio() {
                 ))}
               </ul>
             </div>
-            <div>
-              <h3>AI in my workflow</h3>
-              <p>{aiNote.text}</p>
-              <a href={aiNote.href} target="_blank" rel="noopener noreferrer" className="mz-link">
-                Read the post on LinkedIn <Arrow />
+          </Reveal>
+        </section>
+
+        <section id="ai" className="mz-section">
+          <Reveal className="mz-head">
+            <h2>AI in my work</h2>
+            <p>{aiWork.intro}</p>
+          </Reveal>
+          <Reveal className="mz-project">
+            <div className="mz-project-copy">
+              <p className="mz-project-year">{aiWork.year}</p>
+              <h3>{aiWork.name}</h3>
+              <p className="mz-project-summary">{aiWork.summary}</p>
+              <ul>
+                {aiWork.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <p className="mz-project-stack">{aiWork.stack.join(" · ")}</p>
+              <a href={aiWork.href} target="_blank" rel="noopener noreferrer" className="mz-link">
+                Read the write-up on LinkedIn <Arrow />
               </a>
             </div>
+            <figure className="mz-code">
+              <figcaption>{aiWork.snippetLabel}</figcaption>
+              <pre tabIndex={0}>
+                <code>{aiWork.snippet}</code>
+              </pre>
+            </figure>
           </Reveal>
         </section>
 

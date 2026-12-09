@@ -218,9 +218,37 @@ export const earlierWork = [
   { name: "To-Do List", detail: "Objective-C, 2021", repo: "https://github.com/Moataz-Akram/To-Do-List" },
 ];
 
-export const aiNote = {
-  text: "I also build AI agents for my own work. One write-up: how moving a single step outside the model's context cut token use by 93%.",
+/* Facts are from his LinkedIn post of 2 Aug 2026: the pipeline, the change and the numbers are his. */
+export const aiWork = {
+  intro: "I work with Claude Code and GitHub Copilot, and I build AI agents for my own tasks. This is one I measured.",
+  name: "An agent that reads 93% less",
+  year: "2026",
   href: "https://www.linkedin.com/posts/moatazakram_ai-automation-aiagents-activity-7489768135055585281-XpZc",
+  summary:
+    "One of my automated tasks was burning tokens and taking too long. It searched through an MCP connector, so the model read every raw result before a Python script filtered them down.",
+  points: [
+    "I moved one step: download the raw results to disk through the API, then run the same filter",
+    "The agent now reads only the filtered items and does its reasoning on those",
+    "Same script and same logic, with one step outside the model's context",
+    "93% fewer tokens and less processing time on average over four runs, between 92% and 97% each",
+  ],
+  stack: ["AI agents", "MCP", "Python", "Context and token cost"],
+  snippetLabel: "The same task, before and after",
+  snippet: `before
+  search (MCP connector)
+    -> raw results into the model
+    -> filter.py
+    -> reasoning
+  items the model read, four runs: 711
+
+after
+  search (API) -> disk
+    -> filter.py
+    -> filtered items into the model
+    -> reasoning
+  items the model read, four runs: 47
+
+93% fewer tokens, 93% less time`,
 };
 
 export const toolbox = [
@@ -249,8 +277,8 @@ export const toolbox = [
     items: ["Agile: Scrum, SAFe, Kanban", "Squad leadership", "Production support", "Onboarding and mentoring"],
   },
   {
-    group: "AI tools",
-    items: ["Claude Code", "GitHub Copilot", "Building AI agents"],
+    group: "AI",
+    items: ["Claude Code", "GitHub Copilot", "AI agents and agentic workflows", "MCP connectors", "Context and token optimization"],
   },
 ];
 
