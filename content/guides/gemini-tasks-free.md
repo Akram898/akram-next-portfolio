@@ -1,10 +1,10 @@
 ---
-title: "Gemini Tasks is free now: how to turn it on and who gets it (English + العربي)"
+title: "Gemini Tasks is free in the Arab world: how to turn it on, with ready prompts (English + العربي)"
 keyword: TASKS
-summary: "Google made Gemini Tasks free on 17 November 2026, but only in six countries. Where it works, how to switch it on, how to text it, and three rules before you let any AI pay for you."
+summary: "On 3 December 2026 Google opened Tasks in Gemini, its free AI agent, to Gemini users in the Arab world. Where the switch is, five ready task prompts, and what to check before you approve anything."
 publishedAt: "2026-11-23"
-updatedAt: "2026-11-24"
-readingMinutes: 4
+updatedAt: "2026-12-08"
+readingMinutes: 5
 tags: ["gemini", "google", "ai-agent", "free-ai", "arabic"]
 tone: "blue"
 video:
@@ -20,124 +20,147 @@ status: live
 
 <h2 id="english">English</h2>
 
-You commented **TASKS**, so here is everything from the video in one place.
+You commented **TASKS**, so here is everything from the videos in one place.
 
-### What changed
+### What changed (updated 8 December 2026)
 
-On 17 November 2026 Google made **Tasks in Gemini** free. Until then it was for paid
-subscribers only. Tasks is the mode where Gemini does things for you instead of only
-answering: it can call a business for you, book an appointment, or buy something, and it
-asks you first before it pays or shares private details.
+- **17 November 2026:** Google made **Tasks in Gemini** free, in six countries only (United
+  States, Japan, South Korea, Canada, Australia, India). Before that it was a paid beta.
+- **3 December 2026:** Google's Middle East and North Africa blog wrote: "Starting today, all
+  Gemini users in the Arab world can hand off multi-step to-dos to Gemini at no cost."
 
-### Who gets it for free
+Tasks is the mode where Gemini does a job for you instead of only answering. It works in the
+background across Gmail, Calendar, Docs, Sheets, Drive and the web, once or on a schedule.
 
-Free Tasks is rolling out in **six countries**:
+### Who gets it
 
-- United States
-- Japan
-- South Korea
-- Canada
-- Australia
-- India
+Google's help page says it is available everywhere the Gemini app is supported, except the
+European Economic Area, Nigeria, Switzerland and the United Kingdom. You need to:
 
-Some parts start in the US first, and the phone calls are one of them. Google has not given
-dates for the other five countries. If you are somewhere else (Egypt included), it is not
-free for you yet.
+- be 18 or over,
+- sign in with a **personal** Google account (work and school accounts don't have it for now),
+- have Gemini History turned on.
 
 ### How to turn it on
 
-1. Open the **Gemini** app and update it if the store offers an update.
-2. On the home screen, switch the toggle from **Chat** to **Tasks**.
-3. Type the task. One clear job per message works best.
+1. Open the **Gemini** app or gemini.google.com and sign in.
+2. Above the text box there is a switch: **Chat | Task**. Choose **Task**.
+3. The first time, press **Get started**.
+4. To let it read your email and calendar, connect Gmail and Calendar yourself in Gemini's
+   settings. Google says these connections are turned off by default.
 
-### Text it instead of opening the app
+### Five ready tasks
 
-1. In the Gemini app open **Settings**, then **Channels**.
-2. Tap **Text with Gemini**, then **Set up**.
-3. Verify your phone number.
-
-Texting on a US mobile number is one of the features that starts in the US.
-
-### Three rules before an AI pays for you
+Copy, and change the parts in brackets.
 
 ```text
-Find me a USB-C charger under $25 with next-day delivery.
-Show me the top 3 options and ask me before you buy.
+Every day at 8 am: read the emails that arrived since yesterday and today's calendar, and make me a short brief: what needs a reply, and what my meetings are.
 ```
 
-- **One clear task.** Say what, by when, and for how much.
-- **A budget.** Gemini lets you set one. Use it.
-- **A check before it pays.** Gemini asks for your approval before it pays or shares private
-  account details. Read what it shows you before you say yes.
+```text
+Watch the flight price from [Cairo] to [Jeddah] on [15 January]. Tell me when it drops below [EGP 8,000]. Do not book anything.
+```
 
-Receipts and tracking show up in Google Wallet, and your card's protections still apply.
+```text
+Every Friday: summarize this week's newsletters in 5 points and suggest which ones to unsubscribe from. Do not unsubscribe without asking me.
+```
 
-*Checked on 23 November 2026 against Android Authority (17 November 2026) and TechRepublic.
-Availability is changing fast: if the Tasks toggle isn't in your app, it hasn't reached your
-account or country yet.*
+```text
+Find my [internet and electricity] bills from the last 3 months in my email and put them in a table: date, amount, company.
+```
+
+```text
+I have an email from [client name] about [topic]. Write a short, polite reply and leave it as a draft. Do not send it.
+```
+
+### Before you trust it
+
+- **Read before you approve.** Google says Gemini is designed to ask for your review and
+  confirmation before it sends a message, deletes your data, shares sensitive information or
+  buys something. Read what it shows you before you say yes.
+- **Say "do not send" and "do not book"** inside the task when you only want a draft or a report.
+- **Keep sensitive jobs out of scheduled tasks.** A schedule can run while you are away.
+- Up to **15 tasks** can run at the same time. The free plan also has a usage limit, and Google
+  gives no number for it.
+- Google's own help page calls the feature **experimental** and says your supervision is
+  important.
+- Phone calls, texting Gemini and paying from inside Gemini are described for the United States
+  only so far.
+
+*Checked on 8 December 2026 against the Google MENA blog post of 3 December 2026 and the Gemini
+Help article "Manage your tasks & workflows in Gemini Apps". If the Task switch isn't in your
+app, it hasn't reached your account yet.*
 
 <div dir="rtl" lang="ar">
 
 <h2 id="arabic">العربي</h2>
 
-إنت كتبت **TASKS** في الكومنت، فده كل اللي في الفيديو في مكان واحد.
+إنت كتبت **TASKS** في الكومنت، فده كل اللي في الفيديوهات في مكان واحد.
 
-### إيه اللي حصل؟
+### إيه اللي اتغيّر؟ (تحديث 8 ديسمبر 2026)
 
-يوم 17 نوفمبر 2026 جوجل خلّت **Tasks في Gemini** ببلاش. قبل كده كانت للمشتركين اللي بيدفعوا
-بس. Tasks هو الوضع اللي Gemini فيه بيعمل الحاجة بدالك مش بس بيجاوبك: يتصل بمحل أو شركة،
-يحجزلك ميعاد، أو يشتري حاجة. وبيسألك الأول قبل ما يدفع أو يدّي حد بياناتك.
+- **17 نوفمبر 2026:** جوجل خلّت **Tasks في Gemini** ببلاش، بس في 6 دول (أمريكا، اليابان، كوريا
+  الجنوبية، كندا، أستراليا، الهند). قبل كده كانت تجربة بفلوس.
+- **3 ديسمبر 2026:** مدوّنة جوجل للشرق الأوسط وشمال أفريقيا كتبت إن من النهارده كل مستخدمين
+  Gemini في العالم العربي يقدروا يدّوا Gemini مهام من غير فلوس.
 
-### مين ياخده ببلاش؟
+Tasks هو الوضع اللي Gemini فيه بيعمل الشغلانة بدالك مش بس بيجاوبك. بيشتغل في الخلفية على Gmail
+والتقويم و Docs و Sheets و Drive والإنترنت، مرة واحدة أو بمواعيد.
 
-Tasks المجاني بينزل في **6 دول** بس:
+### مين ياخده؟
 
-- أمريكا
-- اليابان
-- كوريا الجنوبية
-- كندا
-- أستراليا
-- الهند
+صفحة المساعدة بتاعة جوجل بتقول إنه متاح في كل مكان فيه تطبيق Gemini، ما عدا أوروبا (المنطقة
+الاقتصادية الأوروبية) ونيجيريا وسويسرا وبريطانيا. ولازم:
 
-وفيه حاجات بتبدأ في أمريكا الأول، والمكالمات منها. جوجل ما قالتش مواعيد للدول التانية.
-**مصر مش في القايمة لسه**، ولا أي دولة عربية.
+- سنّك 18 أو أكتر،
+- تدخل بحساب Google **شخصي** (حساب الشغل أو المدرسة مش بينفع دلوقتي)،
+- سجلّ النشاط (History) في Gemini شغّال.
 
-### لو إنت في دولة من الست: تشغّله إزاي؟
+### تشغّله إزاي؟
 
-1. افتح تطبيق **Gemini** وحدّثه لو المتجر فيه تحديث.
-2. في الشاشة الرئيسية، حوّل من **Chat** لـ **Tasks**.
-3. اكتب المهمة. مهمة واحدة واضحة في كل رسالة.
+1. افتح تطبيق **Gemini** أو gemini.google.com وسجّل دخول.
+2. فوق خانة الكتابة فيه زرار: **Chat | Task**. ولو الواجهة عربي: **دردشة | مهمة**. اختار Task.
+3. أول مرة، دوس **Get started** (البدء).
+4. عشان يقرا إيميلك ومواعيدك، وصّل Gmail والتقويم بنفسك من إعدادات Gemini. جوجل بتقول إن
+   التوصيلات دي مقفولة في الأول.
 
-وتقدر كمان تبعتله المهام في رسالة SMS: من **Settings** ادخل **Channels** وبعدها **Text with
-Gemini** وبعدها **Set up**، وأكّد رقمك.
+### خمس مهام جاهزة
 
-### لو إنت في مصر: تعمل إيه من دلوقتي؟
-
-الميزة لسه ما وصلتش، بس المهارة اللي هتحتاجها هي هي، وتقدر تتمرّن عليها النهارده في أي AI
-عندك. اكتب المهمة بالشكل ده:
+انسخ، وغيّر اللي بين القوسين.
 
 ```text
-عايز شاحن USB-C سريع بأقل من 600 جنيه، يوصل خلال يومين.
-طلّعلي أحسن 3 اختيارات ومميزات وعيوب كل واحد، وما تشتريش حاجة.
+كل يوم الساعة 8 الصبح: اقرا الإيميلات اللي جت من امبارح ومواعيد النهارده، واعملّي ملخّص قصير: إيه اللي محتاج رد، وإيه المواعيد.
 ```
 
 ```text
-عايز أحجز كشف عند دكتور أسنان قريب من مدينة نصر، يوم السبت بعد الساعة 5.
-اكتبلي الرسالة اللي أبعتها للعيادة على الواتساب.
+راقب سعر الطيران من [القاهرة] لـ [جدة] يوم [15 يناير]. قول لي لما السعر ينزل عن [8000 جنيه]. ما تحجزش حاجة.
 ```
 
-لما تتعوّد تكتب المهمة كده، أول ما Tasks يوصل مصر هتبقى جاهز.
+```text
+كل يوم جمعة: لخّص النشرات البريدية اللي جت الأسبوع ده في 5 نقط، واقترح عليّ ألغي الاشتراك في إيه. ما تلغيش حاجة من غير ما تسألني.
+```
 
-### 3 قواعد قبل ما تخلّي أي AI يدفعلك
+```text
+دوّر في إيميلي على فواتير [الإنترنت والكهربا] بتاعة آخر 3 شهور، وحطّهم في جدول: التاريخ، المبلغ، الشركة.
+```
 
-- **مهمة واحدة واضحة.** قول عايز إيه، إمتى، وبكام.
-- **حدّد ميزانية.** Gemini بيخلّيك تحطّ حد، استخدمه.
-- **راجع قبل ما يدفع.** Gemini بيطلب موافقتك قبل ما يدفع أو يدّي بيانات حسابك. اقرا اللي
-  بيعرضه عليك كويس قبل ما تقول موافق.
+```text
+عندي رسالة من [اسم العميل] عن [الموضوع]. اكتب لي مسودة رد مؤدب وقصير، وسيبها مسودة. ما تبعتش.
+```
 
-وما تصدّقش أي حد يقولك "هفتحهولك في مصر" مقابل فلوس أو بيانات حسابك.
+### قبل ما تثق فيه
 
-*اتراجع يوم 23 نوفمبر 2026 من Android Authority (17 نوفمبر 2026) و TechRepublic. الإتاحة بتتغيّر
-بسرعة: لو مش لاقي زرار Tasks في التطبيق، يبقى لسه ما وصلش حسابك أو بلدك.*
+- **اقرا قبل ما توافق.** جوجل بتقول إن Gemini مصمّم يطلب مراجعتك وموافقتك قبل ما يبعت رسالة أو
+  يمسح بياناتك أو يشارك معلومة حساسة أو يشتري حاجة. اقرا اللي بيعرضه قبل ما تقول موافق.
+- **قول له «ما تبعتش» و«ما تحجزش»** في المهمة نفسها لو عايز مسودة أو تقرير بس.
+- **بلاش حاجات حساسة في مهمة بمواعيد.** المهمة المجدولة ممكن تشتغل وإنت مش موجود.
+- لحد **15 مهمة** شغّالة في نفس الوقت. وفيه حد استخدام للخطة المجانية، وجوجل ما كتبتش رقمه.
+- صفحة المساعدة بتاعة جوجل نفسها بتقول إن الميزة **تجريبية** وإن إشرافك مهم.
+- المكالمات والرسايل والدفع من جوه Gemini مكتوبين لأمريكا بس لحد دلوقتي.
+
+وما تصدّقش أي حد يقولك "هفتحهولك" مقابل فلوس أو بيانات حسابك. الميزة ببلاش ومن التطبيق نفسه.
+
+*اتراجع يوم 8 ديسمبر 2026 من بوست مدوّنة Google MENA بتاريخ 3 ديسمبر 2026 ومن صفحة مساعدة
+Gemini. لو مش لاقي زرار Task في التطبيق، يبقى لسه ما وصلش حسابك.*
 
 </div>

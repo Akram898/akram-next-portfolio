@@ -9,6 +9,10 @@ const nextConfig = {
   images: {
     formats: ["image/webp"],
   },
+  async redirects() {
+    // Moataz's page was first shared with this spelling; keep the old link working.
+    return [{ source: "/moataz-portflio", destination: "/moataz-portfolio", permanent: true }];
+  },
   async headers() {
     // Keep static rendering and CDN caching. Next's hydration scripts and Motion's
     // styles need inline support; this is a baseline CSP, not a strict XSS policy.

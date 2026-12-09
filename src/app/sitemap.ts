@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/architecture`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/lab`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${site.url}/moataz-portfolio`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];
 
   const guideRoutes: MetadataRoute.Sitemap = getAllGuides().map((guide) => ({
