@@ -31,6 +31,10 @@ const nextConfig = {
       ...(process.env.NODE_ENV === "production" ? ["upgrade-insecure-requests"] : []),
     ].join("; ");
     return [{
+      // CVs tailored to one application: reachable by direct link only, never listed in search.
+      source: "/moataz/apply/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }, {
       source: "/:path*",
       headers: [
         { key: "Content-Security-Policy", value: csp },

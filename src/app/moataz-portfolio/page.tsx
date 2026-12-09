@@ -106,6 +106,9 @@ export default function MoatazPortfolio() {
               </a>
             </div>
             <div className="mz-cta">
+              <a href={moataz.cvWord} download className="mz-link">
+                CV in Word
+              </a>
               <a href={moataz.linkedin} target="_blank" rel="noopener noreferrer" className="mz-link">
                 LinkedIn <Arrow />
               </a>
@@ -313,6 +316,9 @@ export default function MoatazPortfolio() {
             </a>
             <a href={moataz.cv} download className="mz-btn mz-btn-ghost">
               Download CV
+            </a>
+            <a href={moataz.cvWord} download className="mz-link">
+              CV in Word
             </a>
             <a href={moataz.linkedin} target="_blank" rel="noopener noreferrer" className="mz-link">
               LinkedIn <Arrow />

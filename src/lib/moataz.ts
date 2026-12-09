@@ -11,6 +11,7 @@ export const moataz = {
   github: "https://github.com/Moataz-Akram",
   url: "https://theakram.ai/moataz-portfolio",
   cv: "/moataz/Moataz_Akram_CV.pdf",
+  cvWord: "/moataz/Moataz_Akram_CV.docx",
   storeFactsDate: "December 2026",
 } as const;
 
