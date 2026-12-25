@@ -1,17 +1,22 @@
 ---
-title: "Claude Opus 5.6 vs GPT-6.3 Astra: both cartoons, the tuk-tuk fight and all the prompts"
+title: "Claude Opus 5.6 vs GPT-6.3 Astra: both cartoons, the tuk-tuk fight and all the prompts (English + العربي)"
 keyword: TUKTUK
-summary: "Four playful jobs for Claude Opus 5.6 and GPT-6.3 Astra: count the cats, draw the Nile, make a 30-second cartoon, and fight in tuk-tuks for 900 rounds. Both cartoons, the exact prompts, the minutes and the cost."
+summary: "Four playful jobs for Claude Opus 5.6 and GPT-6.3 Astra: count the cats, draw the Nile, make a 30-second cartoon, and fight in tuk-tuks for 900 rounds. Both cartoons, the exact prompts, the minutes and the cost. English and Arabic."
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-24"
-readingMinutes: 6
-tags: ["claude", "opus-5-6", "gpt-6-3", "astra"]
+updatedAt: "2026-12-25"
+readingMinutes: 7
+tags: ["claude", "opus-5-6", "gpt-6-3", "astra", "arabic"]
 tone: "orange"
 video:
   platform: youtube
   url: ""
 status: live
 ---
+
+<div class="lang-switch" id="english">
+<a href="#english">English</a>
+<a href="#arabic" lang="ar">العربي</a>
+</div>
 
 This is the page from my video: both cartoons, the exact prompts, and what each run cost.
 
@@ -63,7 +68,7 @@ You have 20 minutes. Save a simple working version first, then improve it. If th
 
 ## The prompts
 
-**The cartoon**
+<span id="prompt-cartoon"></span>**The cartoon**
 
 ```text
 Make a funny little animated film as a single page: index.html in this folder, using the three.min.js file that is already here (load it with a normal script tag, no other libraries, no external files).
@@ -75,7 +80,7 @@ The film is exactly 30 seconds long and silent. It starts by itself, with no cli
 Work only with the files in this folder. There is no internet and you cannot open a browser here. You get one shot: nobody will reply to questions, so decide for yourself and finish the job.
 ```
 
-**The Nile**
+<span id="prompt-nile"></span>**The Nile**
 
 ```text
 Build a 3D scene of the Nile at sunset as a single page: index.html in this folder, using the three.min.js file that is already here (load it with a normal script tag, no other libraries, no external files).
@@ -87,7 +92,7 @@ It must start by itself with a slow cinematic camera move (no clicks, no menus, 
 Work only with the files in this folder. There is no internet and you cannot open a browser here. You get one shot: nobody will reply to questions, so decide for yourself and finish the job.
 ```
 
-**Count the cats** (sent with four pictures)
+<span id="prompt-cats"></span>**Count the cats** (sent with four pictures)
 
 ```text
 There are four pictures in this folder: 1.png, 2.png, 3.png and 4.png. Each one is a crowd of cartoon cats and dogs. Open and look at each picture carefully and count.
@@ -105,7 +110,7 @@ Write the answers to answers.json in this folder, exactly like this: {"1":{"a":0
 Work only with the files in this folder. You get one shot: nobody will reply to questions, so decide for yourself and finish the job.
 ```
 
-**The fight, round two**
+<span id="prompt-fight"></span>**The fight, round two**
 
 ```text
 Write the brain of a tuk-tuk that fights another tuk-tuk on a round rooftop. The last one on the roof wins. Your opponent is a brain written by another AI model from exactly this same message.
@@ -128,3 +133,76 @@ The final is hundreds of rounds with random starts you have not seen. A win coun
 - In round one, the runs shared one computer, and Opus's training used a lot of it. In round two each run got two processor cores.
 
 Sources: [Anthropic's launch page](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) · [Claude prices](https://platform.claude.com/docs/en/about-claude/pricing) · [Artificial Analysis](https://artificialanalysis.ai/)
+
+<div dir="rtl" lang="ar">
+
+<h2 id="arabic">العربي</h2>
+
+دي صفحة الفيديو: الكارتونين، والبرومبتات بالظبط، وكل تجربة خدت وقت قد إيه وكلّفت كام.
+
+**باختصار:** في عدّ القطط اتعادلوا. Astra كان أسرع وأرخص في أول 3 شغلانات. وفي الخناقة، Opus خسر الجولة الأولى لأنه ما سلّمش السواق أصلاً، وبعدين كسب التانية: **Opus كسب 439 خناقة، وAstra كسب 401**، و60 تعادل.
+
+### الكارتونين
+
+المطلوب: قطة شارع في القاهرة بتحاول تسرق سمكة من عربية سمك، والخطة تبوظ.
+
+**GPT-6.3 Astra** (17 دقيقة، 2.35 دولار)
+
+<video src="/guides/opus56-film-astra.mp4" poster="/guides/opus56-film-astra.jpg" muted playsinline controls preload="none" style="width:100%;border-radius:12px"></video>
+
+**Claude Opus 5.6** (35 دقيقة، 5.13 دولار)
+
+<video src="/guides/opus56-film-opus.mp4" poster="/guides/opus56-film-opus.jpg" muted playsinline controls preload="none" style="width:100%;border-radius:12px"></video>
+
+الفيلمين من غير صوت، لأن البرومبت طلب فيلم صامت. وهما معمولين بالكود، مش فيديو متولّد بالـ AI.
+
+### الأرقام
+
+| الشغلانة | GPT-6.3 Astra | Claude Opus 5.6 |
+|---|---|---|
+| عدّ القطط (متوسط 3 مرات) | 48/48، 93 ث، 0.34$ | 48/48، 111 ث، 0.66$ |
+| النيل 3D (مرة واحدة) | 13 د، 1.82$ | 28 د، 4.20$ |
+| الكارتون (مرة واحدة) | 17 د، 2.35$ | 35 د، 5.13$ |
+| الخناقة، الجولة الأولى | 3 سواقين في 19 لـ 22 د | ولا سواق بعد 40 د |
+| الخناقة، الجولة التانية (900 خناقة) | كسب 401، و6.62$ للسواق | كسب 439، و0.89$ للسواق |
+
+(د = دقيقة، ث = ثانية.) الدولارات دي هي التوكنز بسعر المطورين المعلن. أنا شغّلت الاتنين على اشتراكات شهرية، يعني دي مش فاتورة دفعتها. ومشهد النيل بتاع Astra من يوم 15 ديسمبر.
+
+### الجولة التانية بالتفصيل
+
+كل سواق من Opus اتخانق 100 مرة مع كل سواق من Astra. الأرقام دي نتيجة سواق Opus، والباقي من الـ 100 تعادل.
+
+| | ضد Astra 1 | ضد Astra 2 | ضد Astra 3 |
+|---|---|---|---|
+| **Opus 1** | كسب 100، خسر 0 | كسب 100، خسر 0 | كسب 81، خسر 8 |
+| **Opus 2** | كسب 1، خسر 91 | كسب 24، خسر 69 | كسب 39، خسر 60 |
+| **Opus 3** | كسب 0، خسر 98 | كسب 16، خسر 56 | كسب 78، خسر 19 |
+
+يعني سواق واحد من Opus كسب تقريباً كل حاجة، وAstra كسب 5 مواجهات من الـ 9. و3 سواقين لكل واحد تجربة صغيرة، فما تعتبرهاش إثبات.
+
+### الدرس: ادّي الـ AI ديدلاين
+
+في الجولة الأولى أنا ما قلتش إن فيه وقت محدد، فـ Opus فضل يدرّب ويظبّط. في الجولة التانية الديدلاين كان مكتوب في البرومبت للاتنين، والـ 6 سواقين وصلوا في الميعاد. ممكن تضيف الجملة دي لأي شغلانة طويلة:
+
+> معاك 20 دقيقة. احفظ نسخة بسيطة شغالة الأول، وبعدين حسّنها. لو مفيش ملف خلصان في الآخر، تبقى المهمة فشلت.
+
+### البرومبتات
+
+أنا كتبت البرومبتات بالإنجليزي، وسايبها زي ما هي عشان تنسخها وتجرّبها بنفسك:
+
+- [الكارتون](#prompt-cartoon): القطة اللي بتسرق السمكة في 30 ثانية.
+- [النيل وقت الغروب](#prompt-nile): مشهد 3D بالكود.
+- [عدّ القطط](#prompt-cats): 4 صور زحمة قطط وكلاب. الصور نفسها مش في الصفحة.
+- [خناقة التوك توك](#prompt-fight): برومبت الجولة التانية، اللي فيه الـ 20 دقيقة.
+
+برومبت الكارتون والنيل محتاجين ملف `three.min.js` في نفس الفولدر، وبرومبت الخناقة محتاج ملفات اللعبة (`arena.js` و`basic.js`)، ودي مش في الصفحة.
+
+### للأمانة
+
+- أنا استخدمت Claude Opus 5.6 عشان أعمل التجارب دي وأمنتج الفيديو، وهو واحد من الاتنين اللي بيتنافسوا. القواعد اتقفلت قبل ما حد فيهم يلعب.
+- الاتنين اشتغلوا على مجهود high، ومن غير إنترنت.
+- في الجولة الأولى، كل التجارب كانت على نفس الكمبيوتر، وتدريب Opus كان واخد جزء كبير منه. في الجولة التانية، كل تجربة خدت 2 كور من البروسيسور.
+
+المصادر: [صفحة إطلاق Opus 5.6 من Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) · [أسعار Claude](https://platform.claude.com/docs/en/about-claude/pricing) · [Artificial Analysis](https://artificialanalysis.ai/)
+
+</div>
