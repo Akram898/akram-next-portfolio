@@ -4067,3 +4067,102 @@ button {
   font-size: clamp(34px, 3.6vw, 56px);
   line-height: 1.25;
 }
+
+/* ── Games page ── */
+
+.games-page-hero {
+  min-height: 72svh;
+}
+
+.game-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+
+.game-feature + .game-feature {
+  margin-top: clamp(48px, 8vw, 120px);
+}
+
+.game-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.game-copy h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.4vw, 68px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.game-copy > p {
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.game-copy dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0 0;
+}
+
+.game-copy dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.game-copy dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.1;
+}
+
+.game-copy dt {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.game-copy .game-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+.game-links a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.game-links .game-play {
+  border-radius: 6px;
+  padding: 0 28px;
+  background: var(--pulse);
+  color: #090b0b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.game-copy .game-note {
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  .game-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
