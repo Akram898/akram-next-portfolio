@@ -1,9 +1,10 @@
 ---
-title: "1000 AI mummies: build a small AI that learns by failing (English + العربي)"
+title: "How 1,000 AI mummies learned to escape a pyramid"
+cover: "/games-mummy.jpg"
 keyword: MUMMY
-summary: "Play the game against 39 AI mummies, then build your own. I locked 1,000 tiny AIs in a pyramid game and let them fail until one got out. How it works, the real numbers from my training log, a prompt to build your own, and the prompts of the four short AI clips in the video. English and Arabic."
+summary: "Race 39 trained mummies, then build your own game. See how the training worked, which generations escaped and the prompts behind the video."
 publishedAt: "2026-12-31"
-updatedAt: "2027-01-01"
+updatedAt: "2027-01-02"
 readingMinutes: 9
 tags: ["ai-agents", "game", "neuroevolution", "ai-video", "muse", "prompts", "arabic"]
 tone: "orange"
@@ -20,7 +21,7 @@ status: live
 
 ## Play the game
 
-**[Open the game: Smarter Than a Mummy](https://akram-ai-games.vercel.app/mummy/)**
+**[Quick sprint](https://akram-ai-games.vercel.app/mummy/?mode=short)** to the checkered line on the bridge or **[race the full pyramid](https://akram-ai-games.vercel.app/mummy/)** to the exit. Each course keeps its own best time for each generation.
 
 It is free and runs in the browser, on a phone or a computer. Nothing to install and no account. It is also on [my games page](https://ahmedakram.com/games).
 
@@ -189,7 +190,7 @@ More clips like these, with every prompt and price: [AI ads and tiny films](/gui
 
 ### العب اللعبة
 
-**[افتح اللعبة: Smarter Than a Mummy](https://akram-ai-games.vercel.app/mummy/)**
+جرّب **[السباق السريع](https://akram-ai-games.vercel.app/mummy/?mode=short)** لحد خط النهاية على الكوبري، أو **[السباق الكامل](https://akram-ai-games.vercel.app/mummy/)** لحد مخرج الهرم. كل مسار بيحفظ أحسن وقت ليك لكل جيل.
 
 ببلاش، وبتشتغل من المتصفح على الموبايل أو الكمبيوتر. مفيش حاجة تنزّلها ولا حساب تعمله. وموجودة كمان في [صفحة الألعاب بتاعتي](https://ahmedakram.com/games). الكلام اللي جوّه اللعبة بالإنجليزي، بس بسيط.
 

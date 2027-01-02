@@ -41,7 +41,13 @@ export default function AxHeader({ t, page }: { t: Copy; page: "home" | "service
         <Image src={portrait} alt="" width={34} height={34} />
         <span>{t.ui.name}</span>
       </Link>
-      <nav className="ax-nav" aria-label="Main">
+      <nav className="ax-nav" aria-label={ar ? "التنقل" : "Main"}>
+        {page === "home" && (
+          <>
+            <Link href="/games" prefetch={false}>{ar ? "الألعاب" : "Games"}</Link>
+            <Link href="/guides" prefetch={false}>{ar ? "الأدلة" : "Guides"}</Link>
+          </>
+        )}
         {page !== "home" && (
           <>
             <Link href={ar ? "/ar/portfolio" : "/portfolio"}>{t.ui.portfolio}</Link>

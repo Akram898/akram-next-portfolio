@@ -20,7 +20,7 @@ export default function Reveal({
       data-reveal
       className={className}
       initial={false}
-      whileInView={{ opacity: [0, 1], y: [16, 0] }}
+      whileInView={{ opacity: [0.65, 1], y: [16, 0] }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.45, delay: Math.min(delay, 0.2), ease: [0.22, 1, 0.36, 1] }}
     >

@@ -8,13 +8,13 @@ const browser = await chromium.launch({ channel: "chrome" });
 const results = [];
 const errors = [];
 try {
-  for (const width of [320, 390, 768, 1440]) {
+  for (const width of [320, 390, 768, 1440, 2549]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => {
       if (/violates.*Content Security Policy|Refused to (execute|load|apply)/i.test(message.text())) errors.push(message.text());
     });
-    for (const route of ["/", "/architecture", "/lab", "/guides", "/guides/opus-5-5"]) {
+    for (const route of ["/", "/ar", "/portfolio", "/ar/portfolio", "/services", "/ar/services", "/architecture", "/lab", "/games", "/guides", "/guides/train-your-own-ai-mummies"]) {
       const response = await page.goto(`${base}${route}`, { waitUntil: "networkidle" });
       assert.equal(response.status(), 200, route);
       assert.match(response.headers()["content-security-policy"], /frame-ancestors 'none'/);
@@ -37,8 +37,30 @@ try {
         await page.screenshot({ path: `.artifacts/after-${width}-${route === "/" ? "home" : "guides"}.png` });
       }
     }
-    if (width === 390) {
+    // Next keeps the home stylesheet during soft navigation. A hard reload
+    // alone cannot catch a full-viewport style leaking into section headings.
+    if (width >= 1440) {
       await page.goto(base, { waitUntil: "networkidle" });
+      await page.locator('.leaf-p').click();
+      await page.waitForURL(base + "/portfolio");
+      await page.locator('.site-nav-desktop a[href="/guides"]').click();
+      await page.waitForURL(base + "/guides");
+      await page.evaluate(() => document.fonts.ready);
+      const card = page.locator(".guide-card").first();
+      assert.ok((await card.boundingBox()).y < 850, "Guides pushed below first screen");
+      await page.locator(".guide-tools button").click();
+      await page.getByRole("searchbox").fill("mummy");
+      await page.locator(".guide-card:only-child").waitFor();
+      assert.match(await card.getAttribute("href"), /train-your-own-ai-mummies#arabic$/);
+      assert.ok((await card.boundingBox()).width < 600, "One result should keep its card size");
+      await page.locator('.site-nav-desktop a[href="/lab"]').click();
+      await page.waitForURL(base + "/lab");
+      for (const heading of await page.locator(".section-heading").all()) {
+        assert.ok((await heading.boundingBox()).height < 300, "Lab heading fills the screen");
+      }
+    }
+    if (width === 390) {
+      await page.goto(base + "/portfolio", { waitUntil: "networkidle" });
       const toggle = page.getByRole("button", { name: "Open menu" });
       await toggle.click();
       const dialog = page.getByRole("dialog");
@@ -68,11 +90,16 @@ try {
     await page.close();
   }
   const noJS = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-  await noJS.goto(base);
-  assert.ok(await noJS.getByRole("heading", { name: "Ahmed Akram", exact: true }).isVisible());
+  await noJS.goto(base + "/portfolio");
+  assert.ok(await noJS.locator("h1").isVisible());
+  assert.match(await noJS.locator("h1").innerText(), /Ahmed\s+Akram/i);
   assert.ok(await noJS.getByRole("navigation", { name: "Main navigation" }).isVisible());
   assert.equal(await noJS.locator("[data-reveal]").first().evaluate((node) => getComputedStyle(node).opacity), "1");
   await noJS.screenshot({ path: ".artifacts/after-no-js.png" });
+  await noJS.goto(base + "/games");
+  assert.equal(await noJS.locator(".game-play").count(), 4);
+  await noJS.goto(base + "/guides");
+  assert.ok(await noJS.locator(".guide-card").first().isVisible());
   await noJS.close();
   assert.deepEqual(errors, [], "Browser errors");
   writeFileSync(".artifacts/browser-audit.json", JSON.stringify({ base, results, errors, checks: ["modal focus, Escape and restore", "same-page menu dismissal", "desktop resize dismissal", "404", "no-JS content and navigation"] }, null, 2));

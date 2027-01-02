@@ -24,6 +24,7 @@ const body = Manrope({
 // Arabic sections of bilingual guides (wrapped in dir="rtl" lang="ar"); no other page uses it.
 const arabic = Cairo({
   subsets: ["arabic"],
+  preload: false,
   variable: "--font-arabic",
   weight: ["400", "700", "800"],
   display: "swap",
@@ -33,12 +34,14 @@ const arabic = Cairo({
 // languages read as one brand. Alexandria is by Egyptian type designer Mohamed Gaber.
 const bizDisplay = Alexandria({
   subsets: ["latin", "arabic"],
+  preload: false,
   variable: "--font-biz-display",
   display: "swap",
 });
 
 const bizBody = Readex_Pro({
   subsets: ["latin", "arabic"],
+  preload: false,
   variable: "--font-biz-body",
   display: "swap",
 });
@@ -78,9 +81,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ahmed Akram | AI engineer, portfolio and services",
-    description:
-      "Portfolio, and services for businesses: websites, ads, AI and automation. In English and Arabic.",
   },
   robots: { index: true, follow: true },
 };
@@ -115,7 +115,7 @@ export default function RootLayout({
                 "@id": `${site.url}/#person`,
                 name: site.name,
                 url: site.url,
-                jobTitle: site.role,
+                jobTitle: "AI Engineer",
                 image: `${site.url}${portrait.src}`,
                 sameAs: [site.github, site.linkedin, site.instagram, site.instagramAr, site.facebook, site.youtube].filter(Boolean),
                 homeLocation: { "@type": "Place", name: site.location },
@@ -125,7 +125,7 @@ export default function RootLayout({
                 "@id": `${site.url}/#website`,
                 url: site.url,
                 name: site.name,
-                inLanguage: "en",
+                inLanguage: ["en", "ar"],
                 author: { "@id": `${site.url}/#person` },
               },
             ],

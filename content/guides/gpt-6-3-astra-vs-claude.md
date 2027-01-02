@@ -1,5 +1,6 @@
 ---
 title: "GPT-6.3 Astra vs Claude Opus 5.5 vs Fable 5.2: my four tests, prompts and prices (English + العربي)"
+cover: "/guides/astra-test-nile-astra.jpg"
 keyword: VERSUS
 summary: "I gave OpenAI's GPT-6.3 Astra and two Claude models the same four jobs: a 3D scene, a restaurant website, a shop's books and a delivery plan. The exact prompts, every result, the minutes and the cost. English and Arabic."
 publishedAt: "2026-12-16"

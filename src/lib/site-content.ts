@@ -75,11 +75,11 @@ const en: Copy = {
   locale: "en",
   dir: "ltr",
   home: {
-    title: "Ahmed Akram | AI engineer, services for business",
-    description: "Ahmed Akram: AI engineer in Dubai. See the portfolio, or the services: websites, Facebook and Instagram ads, AI ads, AI assistants, automation and hosting.",
+    title: "Ahmed Akram | AI Engineer in Dubai",
+    description: "Explore Ahmed Akram’s engineering projects, play free browser games, or get help with websites, AI assistants and automation in English and Arabic.",
   },
   servicesMeta: {
-    title: "Services | Ahmed Akram",
+    title: "Websites, AI Assistants and Automation | Ahmed Akram",
     description: "Websites, Facebook and Instagram ads, AI-made ads, AI customer assistants, automation, and hosting for small businesses. In English and Arabic.",
   },
   ui: {

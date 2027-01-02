@@ -1,7 +1,8 @@
 ---
-title: "The Steak Heist: one prompt, three AI video models, the exact prompts and what each shot cost (English + العربي)"
+title: "The Steak Heist with Kling, Muse and Seedance"
+cover: "/guides/steak-heist-muse.jpg"
 keyword: STEAK
-summary: "I gave Kling 4.5 Preview, Muse Video 2.0 and Seedance 2.6 the same six-second prompt: a cat steals a steak without waking the dog. Here are the three raw clips, the exact prompts, and the cost of each shot in credits and dollars. English and Arabic. Plus: how to turn it into a YouTube series, and what YouTube asks before it pays."
+summary: "Can a cat steal a steak without waking the dog? Compare three six-second clips made from one prompt, with the cost of each shot."
 publishedAt: "2026-12-31"
 updatedAt: "2027-01-01"
 readingMinutes: 9

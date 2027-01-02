@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async rewrites() {
+    return [{ source: "/astra", destination: "/astra-arcade.html" }];
+  },
   poweredByHeader: false,
   // The comment-to-DM webhook reads guide keywords from disk at request time.
   outputFileTracingIncludes: {

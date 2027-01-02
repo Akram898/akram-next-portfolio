@@ -1,0 +1,275 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" href="/icon.svg">
+<title>Sunskip • Sunset Sprint</title>
+<style>
+@font-face{font-family:Race;src:url(orbitron.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#271445;color:#fff7dd;font: bold 14px Arial;overflow:hidden;touch-action:none;user-select:none}canvas{position:absolute;inset:0;z-index:-2}body:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#22073261,transparent 60%),linear-gradient(0deg,#13062c77,transparent 22%);pointer-events:none}
+header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between}header{top:4%}footer{bottom:4%}small,header,footer,#tag{font:bold 12px Consolas,monospace;letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 5px #28134c}button{cursor:pointer;color:inherit;background:#24134466;border:1px solid #fff7dd80;border-radius:99px;font:inherit;letter-spacing:inherit;padding:12px 18px}button:hover{background:#42235a}main{position:absolute;left:8%;top:49%;transform:translateY(-50%)}h1{font: min(14vw,21vh)/.82 Race;letter-spacing:-.035em;transform:skew(-13deg);margin: .12em 0 .22em -.025em;text-shadow:0 .035em #fc584a,0 .07em #7e255b,0 .09em .1em #340d4755}h1 span{color:#ffdb56}#go{display:block;margin-top:29px;font:18px Race;letter-spacing:1px;background:#ffe054;color:#27113f;border:none;box-shadow:0 5px #ec5748;border-radius:5px;padding:18px 36px;transform:skew(-10deg)}#go:hover{background:white;translate:0 -3px}p{font-size:clamp(15px,1.3vw,21px);text-shadow:0 2px 4px #27113f;line-height:1.55;margin:0}#tag{margin-left:6%;letter-spacing:4px}b{font:18px Race}#hud{position:absolute;left:5%;top:5%;text-shadow:0 2px 6px #35174b}#hud b{display:block;font-size:32px}#pop{position:absolute;top:23%;width:100%;text-align:center;font:italic 28px Race;text-shadow:0 3px #9f275d;pointer-events:none}#brand{font:italic 15px Race}em{color:#ffda52}#pause{margin-right:8px} [hidden]{display:none!important}
+@media(max-aspect-ratio:1/1){main{top:32%;left:7%}h1{font-size:17vw}#go{font-size:14px;margin-top:16px;padding:14px 22px}footer,header,#tag{font-size:10px;letter-spacing:1px}header{justify-content:flex-end}#brand{margin-right:auto}#brand{font-size:11px}#hud b{font-size:21px}p{font-size:14px}button{padding:10px}footer{gap:15px}#record{text-align:right}}
+#modes:not([hidden]){display:flex;gap:8px;margin-top:14px}
+#modes a{color:inherit;background:#271445cc;text-decoration:none;padding:12px;border-radius:6px;border:1px solid #ffffff70}
+#modes [aria-current]{color:#271445;background:#fff5df}
+#brand{color:inherit;text-decoration:none}
+@media(max-aspect-ratio:1/1){main{top:42%}#hud{top:12%}#modes a{font-size:13px}}
+@media(max-height:570px){main{top:49%}h1{font-size:13vh}#go{padding:10px 20px;margin-top:10px;font-size:14px}#modes{margin-top:6px}#modes a{padding:6px 10px;font-size:12px}#brand,#tag,footer{font-size:10px}header button{padding:8px}#hud{top:16%}}
+</style>
+<header><a id=brand href="/games">‹ ALL GAMES</a><div><button id=pause hidden>II PAUSE</button><button id=sound>SOUND OFF</button></div></header>
+<main id=menu><div id=tag>01 &nbsp; / &nbsp; SUNSET SPRINT</div><h1 id=logo>SUN<br><span>SKIP</span></h1><p id=desc>Race the clock. Each ring buys you time.</p><nav id="modes" aria-label="Starting time"><a href="?mode=short">Sprint · 15s</a><a href="?mode=long">Long run · 60s</a></nav><button id=go>START RUN &nbsp;❯❯</button></main>
+<div id=hud hidden><small>Time left</small><b id=timer></b><br><small>Rings</small><b id=score></b></div><div id=pop></div>
+<footer><div>← → &nbsp; / &nbsp; A D &nbsp; OR DRAG TO STEER</div><div id=record></div></footer>
+<script src="three.min.js"></script>
+<script>
+const $=s=>document.getElementById(s)
+let r
+try { r=new THREE.WebGLRenderer({antialias:true}) }
+catch (error) {
+  $('desc').textContent='Enable WebGL in your browser to play.'
+  $('go').hidden=$('sound').hidden=$('modes').hidden=true
+  throw error
+}
+const T=THREE,sc=new T.Scene,cam=new T.PerspectiveCamera(53.13,1,.1,500)
+document.body.append(r.domElement)
+let W,H,A,horizon=.55,sun=.69,sky=document.createElement('canvas'),tex=new T.CanvasTexture(sky)
+tex.colorSpace=T.SRGBColorSpace;sc.background=tex
+function landscape(){
+let w=sky.width=Math.round(A*1300),h=sky.height=1300,c=sky.getContext('2d'),y=h*(1-horizon),x=w*sun,seed=314
+function rand(){return (seed=seed*16807%2147483647)/2147483647}
+let g=c.createLinearGradient(0,0,0,y);['#482776','#b74685','#ff7164','#ffb457'].forEach((v,i)=>g.addColorStop(i/3,v));c.fillStyle=g;c.fillRect(0,0,w,h)
+let rad=Math.min(w*.18,h*.143),sy=y-rad*.82
+g=c.createRadialGradient(x,sy,rad*.7,x,sy,rad*3.2);g.addColorStop(0,'#ffdf6bb0');g.addColorStop(1,'#ff7b3000');c.fillStyle=g;c.fillRect(0,0,w,h)
+c.fillStyle='#fff4ae';c.beginPath();c.arc(x,sy,rad,0,7);c.fill()
+for(let i=0;i<130;i++){c.fillStyle='rgba(255,248,214,'+rand()*.65+')';c.fillRect(rand()*w,rand()*y*.45,rand()*3,2)}
+for(let i=0;i<55;i++){let a=rand()*w,b=y*(.28+.7*rand()),d=rand()*230;c.fillStyle='#ffb68755';c.beginPath();c.moveTo(a-d,b);c.lineTo(a,b-rand()*11);c.lineTo(a+d,b);c.fill()}
+for(let j=0;j<3;j++){
+c.fillStyle=['#cb5473','#8d396a','#52265c'][j];c.beginPath();c.moveTo(0,y+3)
+for(let i=0;i<w+60;i+=35){let f=Math.min(1,Math.abs(i-x)/470);c.lineTo(i,y-(20+rand()*39+80*(1+Math.sin(i*.008+j*3)))*f+30*j)}
+c.lineTo(w,y+3);c.fill()}
+for(let i=0;i<9;i++){let a=x+rad*(rand()*3-1.35),b=sy-rad*(.45+rand()),d=6+rand()*14;c.strokeStyle='#581f51';c.lineWidth=3;c.beginPath();c.moveTo(a-d,b-6);c.quadraticCurveTo(a-5,b-6,a,b);c.quadraticCurveTo(a+3,b-9,a+d,b-11);c.stroke()}
+tex.needsUpdate=true
+}
+const u={t:{value:0},dist:{value:0},res:{value:new T.Vector2},hz:{value:0},sky:{value:tex}}
+const sea=new T.Mesh(new T.PlaneGeometry(1200,600),new T.ShaderMaterial({uniforms:u,vertexShader:`varying vec3 p;void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,fragmentShader:`
+uniform float dist,t,hz;uniform vec2 res;uniform sampler2D sky;varying vec3 p;
+float hash(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.54);}
+float n(vec2 q){vec2 a=floor(q),b=fract(q);b=b*b*(3.-2.*b);return mix(mix(hash(a),hash(a+vec2(1,0)),b.x),mix(hash(a+vec2(0,1)),hash(a+1.),b.x),b.y);}
+void main(){vec2 v=gl_FragCoord.xy/res;float d=hz-v.y;vec2 q=(p.xz-vec2(0,dist))*vec2(.65,3.);
+float wave=n(q+vec2(t,.3*t))*.55+n(q*2.4-t*.6)*.23+n(q*.45-t*.45)*.4;
+vec3 reflection=texture2D(sky,vec2(v.x+(wave-.58)*.37,hz+d*.75+(wave-.55)*.24)).rgb;
+vec3 base=mix(vec3(.005,.014,.12),vec3(.065,.12,.35),smoothstep(.26,.84,wave));
+vec3 col=mix(base,reflection,clamp(.81-d*2.+wave*.19,.08,.93));
+col+=vec3(1.,.56,.11)*smoothstep(.59,.87,reflection.g)*smoothstep(.36,.8,wave)*1.7;
+col+=vec3(.22,.19,.2)*smoothstep(.91,1.,wave);
+gl_FragColor=vec4(col,1.);
+#include <colorspace_fragment>
+}`}))
+sea.rotation.x=-Math.PI/2;sea.position.z=-295;sc.add(sea)
+function resize(){W=innerWidth;H=innerHeight;A=W/H;horizon=A<1?.42:.55;sun=A<1?.79:.69;r.setPixelRatio(Math.min(1.6,devicePixelRatio));r.setSize(W,H);r.getDrawingBufferSize(u.res.value);u.hz.value=horizon;cam.aspect=A;cam.updateProjectionMatrix();cam.projectionMatrix.elements[9]=1-2*horizon;landscape()}
+onresize=resize;resize()
+sc.fog=new T.FogExp2(0xff856d,.009)
+sc.add(new T.HemisphereLight(0xffe2ee,0x9472e2,1.8));let light=new T.DirectionalLight(0xffdc94,2.5);light.position.set(4,7,-6);sc.add(light)
+function group(parent=sc){let a=new T.Group;parent.add(a);return a}
+function mesh(parent,geo,color,x,y,z,flat=false){let m=new T.Mesh(geo,flat?new T.MeshBasicMaterial({color}):new T.MeshStandardMaterial({color,flatShading:true,side:T.DoubleSide}));parent.add(m);m.position.set(x,y,z);return m}
+function box(p,c,x,y,z,w,h,d){return mesh(p,new T.BoxGeometry(w,h,d),c,x,y,z)}
+const boat=group(),red=0xff2815,white=0xfff2ce,dark=0x181636,gold=0xffb20e
+function hull(rows,color){
+let pts=[],idx=[]
+for(let [y,w,len,off] of rows){
+let start=pts.length/3
+for(let [a,b] of [[-1,1],[-1,0],[-.72,-.56],[-.12,-1],[.12,-1],[.72,-.56],[1,0],[1,1]])pts.push(w*a,y,len*b+off)
+if(start)for(let j=0;j<8;j++){let a=start+j,b=start+(j+1)%8;idx.push(a-8,b-8,a,a,b-8,b)}}
+let l=pts.length/3-8;for(let j=1;j<7;j++)idx.push(l,l+j,l+j+1)
+let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setIndex(idx);g.computeVertexNormals();mesh(boat,g,color,0,0,0)}
+hull([[-.32,.74,2.3,0],[.32,1.08,2.65,0]],dark)
+hull([[.31,1.08,2.65,0],[.44,1.14,2.69,0]],white)
+hull([[.44,1.14,2.69,0],[.76,1.2,2.8,0],[.83,1.12,2.75,0]],red)
+hull([[.83,.82,1.6,.05],[.98,.78,1.46,.09]],white)
+hull([[.98,.76,1.39,.09],[1.39,.51,.69,.27]],0x163154)
+hull([[1.39,.53,.71,.27],[1.45,.48,.66,.27]],red)
+for(let s of [-1,1]){
+box(boat,white,s*.94,.84,1.18,.15,.025,3.03)
+box(boat,gold,s*.73,.848,2.14,.085,.025,1.16)
+box(boat,dark,s*.54,.58,2.83,.64,.51,.39)
+box(boat,red,s*.54,.84,2.83,.67,.09,.41)
+mesh(boat,new T.TorusGeometry(.18,.04,8,20),white,s*.54,.55,3.04)
+mesh(boat,new T.CircleGeometry(.14,18),0xff6a19,s*.54,.55,3.045,true)
+box(boat,dark,s*.9,1,2.32,.06,.42,.22)}
+box(boat,white,0,1.23,2.32,2.42,.055,.28)
+for(let i=0;i<6;i++)box(boat,dark,0,.85,1.67+i*.125,.76,.04,.068)
+let shadow=mesh(boat,new T.CircleGeometry(1,32),0x180e3a,0,.04,0,true);shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.16,2.8,1);shadow.material.transparent=true;shadow.material.opacity=.52
+let islands=[]
+for(let i=0;i<26;i++){
+let a=group(),s=i%2?1:-1;a.position.set(s*(26+Math.random()*20),0,-i*9);islands.push(a)
+for(let j=0;j<8;j++){let h=3+Math.random()*17,m=mesh(a,new T.DodecahedronGeometry(1),[0x2b1343,0x412054,0x57234c][j%3],Math.random()*12-6,0,Math.random()*13-6);m.scale.set(4+Math.random()*4,h,6);m.rotation.z=Math.random()*.45}
+for(let j=0;j<3;j++){let p=group(a);p.position.set(-s*(8+j),0,j*3);p.rotation.z=s*(.1+Math.random()*.35);let h=5+Math.random()*6;mesh(p,new T.CylinderGeometry(.11,.25,h,6),dark,0,h/2,0)
+for(let k=0;k<9;k++){let leaf=group(p);leaf.position.y=h;leaf.rotation.y=k*2.4;let m=mesh(leaf,new T.OctahedronGeometry(1),0x211639,1.15,.24,0);m.scale.set(1.6,.26,.47);m.rotation.z=Math.random()*.7-.18;let tip=mesh(leaf,new T.ConeGeometry(.28,2,4),0x211639,2.9,.04,0);tip.rotation.z=-2.14}}
+}
+let gates=[],sequence=0,prev=0
+function place(g,d){prev=sequence?Math.max(-10,Math.min(10,prev+(Math.random()>.5?1:-1)*(3+Math.random()*5))):0;sequence++;g.position.set(prev,.58,-d);g.visible=true}
+for(let i=0;i<6;i++){let g=group();gates.push(g);place(g,53+43*i)
+for(let [rad,tube,col] of [[3,.21,0xff7007],[3,.145,0xffe845],[2.77,.046,0xfffac9],[3.26,.033,0xffcc39]])mesh(g,new T.TorusGeometry(rad,tube,10,64),col,0,0,tube===.145?.16:0,true)
+for(let s of [-1,1]){box(g,dark,s*3,0,0,.8,1.2,.9);mesh(g,new T.BoxGeometry(.84,.25,.95),gold,s*3,.26,0,true)}}
+let spray=new T.InstancedMesh(new T.OctahedronGeometry(1),new T.MeshBasicMaterial({color:0xffefda}),660),dummy=new T.Object3D;sc.add(spray);spray.frustumCulled=false
+let drops=Array.from({length:660},()=>[Math.random(),Math.random(),Math.random(),Math.random()])
+function foam(t){drops.forEach(([a,b,c,d],i)=>{let f=(a+t*(.95+b*.48))%1,s=i%2?1:-1,size=(1-f)*(.03+.105*b)
+dummy.position.set(s*(.76+f*(1+c*3)+d*.41),.08+Math.sin(f*Math.PI)*Math.pow(d,5)*1.25,1.4+f*10);dummy.position.applyAxisAngle(new T.Vector3(0,1,0),boat.rotation.y).add(boat.position);dummy.scale.set(size*1.6,size,size*3);dummy.rotation.y=boat.rotation.y;dummy.updateMatrix();spray.setMatrixAt(i,dummy.matrix)});spray.instanceMatrix.needsUpdate=true}
+const longRun=new URLSearchParams(location.search).get('mode')==='long'
+const startTime=longRun?60:15,recordKey=longRun?'sunskip-long':'sunskip'
+$('modes').children[Number(longRun)].setAttribute('aria-current','page')
+if(longRun)$('tag').textContent='02 / SUNSET LONG RUN'
+let state='title',best=0,t=0,x=0,v=0,travel=0,left=startTime,count=0,chain=0,blend=1,keys={},pointer=null,last=performance.now(),popTime=0,ac,beat=0,next=0
+try{best=+localStorage[recordKey]||0}catch{}
+function record(){$('record').textContent='BEST  /  '+best+' RINGS'}record()
+function tone(freq,length=.2,vol=.08,type='sine'){if(!ac||ac.state!=='running')return;let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=freq;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+length);o.start();o.stop(ac.currentTime+length)}
+$('sound').onclick=()=>{if(!ac)ac=new AudioContext();else if(ac.state==='running'){ac.suspend();$('sound').textContent='SOUND OFF';return}ac.resume();$('sound').textContent='SOUND ON';tone(660)}
+function play(){if(state==='run')return;if(state!=='pause'){travel=x=v=count=chain=sequence=prev=0;left=startTime;gates.forEach((g,i)=>place(g,53+i*43))}
+state='run';$('menu').hidden=true;$('hud').hidden=$('pause').hidden=$('brand').hidden=false;$('brand').style.visibility='hidden';tone(440)}
+function stop(paused){state=paused?'pause':'end';$('modes').hidden=paused;$('hud').hidden=$('pause').hidden=true;$('menu').hidden=false;$('brand').style.visibility='visible';$('pop').textContent='';$('tag').textContent=paused?'RUN PAUSED':'TIME UP';$('logo').innerHTML=paused?'PIT<br><span>STOP</span>':count+'<br><span style="font-size:.68em">RINGS</span>';$('desc').textContent=paused?count+' rings  /  '+left.toFixed(1)+' seconds left':'Personal best  /  '+best+' rings';$('go').textContent=paused?'RESUME ❯❯':'RACE AGAIN ❯❯';pointer=null;keys={}}
+$('go').onclick=play;$('pause').onclick=()=>stop(true)
+onkeydown=e=>{if(e.target.closest?.('a,button')&&['Enter','Space'].includes(e.code))return;keys[e.code]=true;if(e.repeat)return;if(e.code==='Escape'||e.code==='KeyP'){if(state==='run')stop(true);else if(state==='pause')play()}if(e.code==='Space'||e.code==='Enter'){e.preventDefault();play()}}
+onkeyup=e=>keys[e.code]=false
+onblur=()=>{if(state==='run')stop(true)}
+onpointerdown=e=>{if(state==='run'&&!e.target.closest('button'))pointer=[e.clientX,x]}
+let target=0
+onpointermove=e=>{if(pointer)target=pointer[1]+(e.clientX-pointer[0])*29/W}
+addEventListener('pointerdown',()=>target=x);onpointerup=onpointercancel=()=>pointer=null
+function pop(msg){$('pop').textContent=msg;popTime=t}
+function frame(now){
+requestAnimationFrame(frame);let dt=Math.min(.06,(now-last)/1000);last=now;if(state==='pause')return
+t+=dt;let run=state==='run',speed=run?Math.min(44,22+travel*.009):6
+blend+=(Number(!run)-blend)*(1-Math.exp(-dt*4))
+if(ac&&ac.state==='running'&&t>next){next=t+.145;let root=[110,87.31,130.81,98][(beat>>4)%4];if(beat%2===0)tone(root/2,.37,.12,'triangle');tone(root*[2,3,4,6,4,3,2,4][beat%8],.26,.034,'triangle');if(beat%4===0)tone(56,.19,.16);beat++}
+if(run){
+let steer=pointer?Math.max(-1,Math.min(1,(target-x)*.65)):Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft))
+v+=(steer*14-v)*(1-Math.exp(-dt*10));x=Math.max(-12,Math.min(12,x+v*dt));travel+=dt*speed;left-=dt
+for(let g of gates){
+g.position.z+=speed*dt
+if(g.visible&&g.position.z>=-12){g.visible=false;if(Math.abs(g.position.x-x)<2.76){count++;chain++;let bonus=chain%5===0?3:Math.max(.45,1.35-Math.max(0,count-12)*.04);left=Math.min(startTime+7,left+bonus);pop('+'+Number(bonus.toFixed(2))+'s'+(bonus===3?'  STREAK!':''));tone(523*2**((chain%5)*.1667),.45,.17);if(count>best){best=count;record();try{localStorage[recordKey]=best}catch{}}}
+else{chain=0;pop('MISS');tone(130,.35,.12,'triangle')}}
+if(g.position.z>1)place(g,258-g.position.z)}
+$('timer').textContent=Math.max(0,left).toFixed(1)+'s';$('timer').style.color=left<5?'#ff9755':'';$('score').textContent=count
+if(left<=0){stop(false);tone(98,1,.18)}}
+$('pop').style.opacity=Math.max(0,1-(t-popTime)*1.45)
+for(let g of gates)g.scale.setScalar(Math.max(.001,1-blend))
+for(let a of islands){a.position.z+=dt*speed;if(a.position.z>14)a.position.z-=234}
+u.t.value=t;u.dist.value+=speed*dt
+let mobile=A<1,range=mobile?Math.max(13,7.6/A):12
+boat.position.set(x,.08+Math.sin(t*6)*.048,-12);boat.rotation.set(.042+.015*Math.sin(t*4),-.034*v*(1-blend)-.71*blend,.015*v*(1-blend)+.035*Math.sin(t*2))
+cam.position.set(x*(1-.14*(1-blend))-blend*range*A*(mobile?.12:.18),range*(mobile?.27:.305),range-12)
+foam(t);r.render(sc,cam)}
+requestAnimationFrame(frame)
+</script></html>
+
+<!--The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->

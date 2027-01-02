@@ -7,6 +7,7 @@ const t = portfolioCopy.en;
 export const metadata: Metadata = {
   title: { absolute: t.meta.title },
   description: t.meta.description,
+  openGraph: { title: t.meta.title, description: t.meta.description, url: "/portfolio", locale: "en_US" },
   alternates: { canonical: "/portfolio", languages: { en: "/portfolio", ar: "/ar/portfolio" } },
 };
 

@@ -59,8 +59,8 @@ export default function ArchitecturePage() {
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section className="page-hero architecture-page-hero">
-          <p className="eyebrow">Architecture / Operating systems for intelligence</p>
-          <h1>Make the<br /><span>whole system</span><br />think.</h1>
+          <p className="eyebrow">Architecture / Case studies</p>
+          <h1>How the<br /><span>systems fit.</span></h1>
           <p>AI runtimes, model operations, identity, and APIs designed as one production architecture.</p>
           <div className="page-hero-orbit" aria-hidden><i /><i /><i /><b /></div>
         </section>
@@ -69,8 +69,8 @@ export default function ArchitecturePage() {
           <Reveal>
             <div className="section-heading">
               <p className="eyebrow">Live architecture</p>
-              <h2>One mind.<br />Three operating planes.</h2>
-              <p>Select a system and watch the active path redraw around the engineering intent.</p>
+              <h2>Trace a request.</h2>
+              <p>Choose a system to follow the flow of data through its components.</p>
             </div>
           </Reveal>
           <Reveal><ArchitectureField /></Reveal>
@@ -80,8 +80,8 @@ export default function ArchitecturePage() {
           <Reveal>
             <div className="section-heading">
               <p className="eyebrow">Selected systems</p>
-              <h2>Architecture is the work.</h2>
-              <p>Proprietary details stay private. The decisions and their consequences do not.</p>
+              <h2>Design decisions.</h2>
+              <p>The problem, the choice I made and what changed for each system.</p>
             </div>
           </Reveal>
           <div className="work-list">

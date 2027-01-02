@@ -1,7 +1,8 @@
 ---
-title: "Claude Opus 5.6 vs GPT-6.3 Astra: both cartoons, the tuk-tuk fight and all the prompts (English + العربي)"
+title: "Claude Opus 5.6 vs GPT-6.3 Astra in animation"
+cover: "/guides/opus56-film-astra.jpg"
 keyword: TUKTUK
-summary: "Four playful jobs for Claude Opus 5.6 and GPT-6.3 Astra: count the cats, draw the Nile, make a 30-second cartoon, and fight in tuk-tuks for 900 rounds. Both cartoons, the exact prompts, the minutes and the cost. English and Arabic."
+summary: "Watch both cartoons, compare the tuk-tuk fight and try the prompts I used to make each scene."
 publishedAt: "2026-12-24"
 updatedAt: "2026-12-25"
 readingMinutes: 7

@@ -1,5 +1,6 @@
 ---
 title: "MAGI-2 vs Seedance 2.5: my real tests, prompts and prices (English + العربي)"
+cover: "/guides/magi2-test1-dragon.jpg"
 keyword: MAGI
 summary: "I tested MAGI-2 and Seedance 2.5 myself on my own photos and videos: the exact prompts, side-by-side results, what each clip cost in credits and dollars, and which one I'll use now. English and Arabic."
 publishedAt: "2026-11-26"
@@ -42,7 +43,7 @@ For the price of one Seedance clip you can make six on MAGI-2. That's the differ
 
 ### Test 1: a dragon from a photo (image to video, same prompt on both)
 
-<video src="/guides/magi2-test1-dragon.mp4" poster="/guides/magi2-test1-dragon.jpg" autoplay muted loop playsinline controls style="width:100%;border-radius:12px"></video>
+<video src="/guides/magi2-test1-dragon.mp4" poster="/guides/magi2-test1-dragon.jpg" preload="none" muted loop playsinline controls style="width:100%;border-radius:12px"></video>
 
 *Left to right: my original photo · Seedance 2.5 (80 credits) · MAGI-2 (12.5 credits).*
 
@@ -54,7 +55,7 @@ Handheld travel video. The man in the white tank top stands waist-deep in the gr
 
 ### Test 2: a plane over my video (video to video)
 
-<video src="/guides/magi2-test2-plane.mp4" poster="/guides/magi2-test2-plane.jpg" autoplay muted loop playsinline controls style="width:100%;border-radius:12px"></video>
+<video src="/guides/magi2-test2-plane.mp4" poster="/guides/magi2-test2-plane.jpg" preload="none" muted loop playsinline controls style="width:100%;border-radius:12px"></video>
 
 *Left to right: my original clip · Seedance 2.5 · MAGI-2.*
 
@@ -66,7 +67,7 @@ Keep the original video exactly: the same man with the backpack, the same park p
 
 ### Test 3: my boat video, moved to the Nile (MAGI-2, video to video)
 
-<video src="/guides/magi2-test3-nile.mp4" poster="/guides/magi2-test3-nile.jpg" autoplay muted loop playsinline controls style="width:100%;max-width:560px;border-radius:12px"></video>
+<video src="/guides/magi2-test3-nile.mp4" poster="/guides/magi2-test3-nile.jpg" preload="none" muted loop playsinline controls style="width:100%;max-width:560px;border-radius:12px"></video>
 
 *Left: my original clip · right: MAGI-2 (6 seconds, 15 credits).*
 
@@ -78,7 +79,7 @@ I asked for three things: turn the water into the Nile, put the pyramids behind 
 
 ### Test 4: koshary in an Egyptian street (MAGI-2, text only, no reference)
 
-<video src="/guides/magi2-test4-cairo.mp4" poster="/guides/magi2-test4-cairo.jpg" autoplay muted loop playsinline controls style="width:100%;border-radius:12px"></video>
+<video src="/guides/magi2-test4-cairo.mp4" poster="/guides/magi2-test4-cairo.jpg" preload="none" muted loop playsinline controls style="width:100%;border-radius:12px"></video>
 
 ```text
 Cinematic night street in old Cairo. A koshary seller in a small street shop pours tomato sauce over a plate, steam rising; a red tuk-tuk drives past; warm lanterns and shop lights; people walking. Realistic handheld documentary look, street sounds.

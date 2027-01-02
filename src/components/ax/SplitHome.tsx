@@ -39,8 +39,6 @@ export default function SplitHome({ t }: { t: Copy }) {
   const sy = useSpring(py, { stiffness: 60, damping: 20 });
 
   useEffect(() => {
-    router.prefetch(hrefs.p);
-    router.prefetch(hrefs.s);
     /* Coming back with the browser's back button: close the door again. */
     const reset = () => setOpen(null);
     window.addEventListener("pageshow", reset);
@@ -48,14 +46,14 @@ export default function SplitHome({ t }: { t: Copy }) {
       window.removeEventListener("pageshow", reset);
       window.clearTimeout(timer.current);
     };
-  }, [router, hrefs.p, hrefs.s]);
+  }, []);
 
   function go(side: Side) {
     return (event: MouseEvent<HTMLAnchorElement>) => {
       if (reduce || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
       event.preventDefault();
       setOpen(side);
-      timer.current = window.setTimeout(() => router.push(hrefs[side]), 760);
+      timer.current = window.setTimeout(() => router.push(hrefs[side]), 360);
     };
   }
 
@@ -69,7 +67,7 @@ export default function SplitHome({ t }: { t: Copy }) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="split"
+        className="ax-split"
         data-state={state ?? "none"}
         data-open={open ?? "none"}
         style={{ "--share": `${share}%` } as React.CSSProperties}
@@ -141,7 +139,7 @@ export default function SplitHome({ t }: { t: Copy }) {
           <span className="seam-line" />
           <span className="seam-id">
             <span className="seam-photo">
-              <Image src={portrait} alt="" placeholder="blur" sizes="96px" priority />
+              <Image src={portrait} alt="" placeholder="blur" sizes="96px" preload />
             </span>
             <b>{t.ui.name}</b>
             <small>{t.ui.role}</small>

@@ -87,7 +87,7 @@ const en: PortfolioCopy = {
   locale: "en",
   dir: "ltr",
   meta: {
-    title: "Portfolio | Ahmed Akram",
+    title: "AI Engineering Portfolio | Ahmed Akram",
     description: "Technical portfolio: AI architecture, agent systems, MLOps and shipped projects by Ahmed Akram.",
   },
   nav: {

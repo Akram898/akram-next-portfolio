@@ -1,7 +1,8 @@
 ---
-title: "AI ads and tiny films: every prompt, and what each shot cost (English + العربي)"
+title: "How I made six AI ads and short films"
+cover: "/guides/ai-ads-dragon.jpg"
 keyword: MOVIE
-summary: "A flying slipper, a mummy wedding, a talking dragon, a falafel perfume ad and a queue that starts today and ends in the Stone Age. Every prompt as I sent it, the cost of each shot in credits and dollars, and how to get the same results. English and Arabic. Also: can you make an ad for free, and a prompt that explains any paper form."
+summary: "Follow six films from the first image to the final cut. Copy the prompts for each shot and see what I spent on the finished clips and failed takes."
 publishedAt: "2026-12-31"
 updatedAt: "2027-01-01"
 readingMinutes: 24

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.svg">
+<title>Beat 15 rings in Sunskip · Ahmed Akram</title>
+<meta name="description" content="Play the 3D speedboat game that started with an eight-word prompt. Beat Akram’s 15 rings, copy the prompt and make your own game in Codex.">
+<link rel="canonical" href="https://ahmedakram.com/astra">
+<meta property="og:title" content="Sunskip · A free 3D speedboat game">
+<meta property="og:url" content="https://ahmedakram.com/astra">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://ahmedakram.com/astra-games/Sunskip.jpg">
+<style>
+@font-face{font-family:Outfit;src:url(astra-games/Outfit.ttf);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#110d21;color:#fff5e4;font:450 17px/1.45 Outfit,Arial,sans-serif}
+main,header,footer{max-width:1070px;padding:0 24px;margin:auto}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;font-weight:800}header span,small{font:700 12px/1.4 monospace;letter-spacing:1.6px;text-transform:uppercase;color:#ffd958}
+.splash{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;margin:20px auto 32px}
+a{color:inherit}a,button{touch-action:manipulation}header a,.play,.cover,.more a{text-decoration:none}
+.cover img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 14px 40px #05011280}
+h1{font-size:clamp(38px,5.6vw,74px);margin:12px 0;line-height:.98;letter-spacing:-.048em}
+em{font-style:normal;color:#ffda53}p{color:#d3c7e0;margin:12px 0 20px}
+.play,button{cursor:pointer;font:800 17px Outfit,Arial;color:#271233;background:#ffdf53;border:0;border-radius:9px;padding:14px 18px;display:inline-block}
+.play{box-shadow:0 4px #ee5950;min-width:170px;text-align:center;margin-bottom:12px}.play.long{background:#6cf3d7;box-shadow:0 4px #268878}
+.play:hover,button:hover{background:white}button{background:#6cf3d7;font-size:15px;padding:11px 18px}
+section{border-top:1px solid #40324e;padding:25px 0}
+h2,h3{margin:0;font-weight:750;letter-spacing:-.03em}h2{font-size:27px}h3{font-size:21px}
+blockquote{font-size:clamp(22px,3vw,36px);line-height:1.23;margin:20px 0 0;max-width:730px;font-weight:650}
+#exact{color:#ffe6cb}#exact:before{content:'“';color:#ff806e}#exact:after{content:'”';color:#ff806e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.grid a,footer a{color:#80efdb}.grid p{font-size:16px;margin-bottom:10px}
+.more a{border:1px solid #50415c;border-radius:10px;display:block;padding:15px 18px}
+.more a:hover{background:#281d40}.more span{display:block;color:#dfd6e8;font-size:15px}
+footer{color:#b2a4bf;font-size:14px;padding-bottom:40px;flex-wrap:wrap}
+:focus-visible{outline:3px solid #68ffda;outline-offset:4px}
+@media(max-width:740px){header,main,footer{padding-left:18px;padding-right:18px}header{height:54px}header span{font-size:10px}.grid,.splash{grid-template-columns:1fr;gap:16px}.splash{margin:8px auto 25px}h1{font-size:clamp(31px,9.5vw,51px);margin:5px 0 8px}p{margin:6px 0 14px;font-size:16px}.play{width:100%}section{padding:20px 0}h2{font-size:21px}button{font-size:14px;padding:10px 14px}blockquote{margin-top:12px}.cover img{max-height:38svh;object-fit:cover}footer{gap:8px}}
+</style></head>
+<body><header><a href="/games">‹ All games</a><span>AI Arcade &nbsp; / &nbsp; 01</span></header>
+<main>
+<div class="splash"><a class="cover" href="astra-games/play.html" aria-label="Open Sunskip"><img src="astra-games/Sunskip.jpg" width="1100" height="680" fetchpriority="high" alt="Sunskip, a red speedboat racing toward a tropical sunset"></a>
+<div><small>GPT-6.3 Astra &nbsp; · &nbsp; Codex</small><h1>Can you beat <em>15 rings?</em></h1>
+<p>Drag to steer or use the arrow keys. Each ring adds time. Start with 15 seconds and aim for 16 rings, or take the longer 60-second run.</p>
+<a class="play" href="astra-games/play.html">Play sprint · 15s →</a> <a class="play long" href="astra-games/play.html?mode=long">Long run · 60s →</a></div></div>
+<section><div class="bar"><h2>My 8-word prompt</h2><button data-copy="exact" aria-live="polite">Copy prompt</button></div>
+<blockquote id="exact">Make something awesome to show off your skill</blockquote>
+<p>I didn’t specify a game, so your result could be completely different. <a download="Sunskip.html" href="astra-games/Sunskip.html">Save the original sprint offline</a> (697 KB).</p></section>
+<section class="grid"><div><small>01 &nbsp; / &nbsp; Make your own</small><h3>Open Codex and pick GPT-6.3 Astra</h3>
+<p>Try my original prompt above or start with this version for a racing game. Test it on your own phone after the preview.</p>
+<p id="remix">Build an original 3D boat race in one offline HTML file. Use touch and arrow keys. Give me 15 seconds, add time for each ring and save my best run. Test steering, scoring and restart at 390 × 844 and desktop sizes. Show me what you tested.</p><button data-copy="remix" aria-live="polite">Copy game prompt</button></div>
+<div><small>02 &nbsp; / &nbsp; Cost</small><h3>Playing here is free</h3>
+<p>There’s no login or subscription to play. To build with Astra, check the model picker in Codex first. <a href="https://openai.com/products/release-notes/">Availability varies by account</a> and usage limits apply.</p>
+<p>The game runs on your device. Playing it uses no API credits. Building your own may cost money depending on the plan you use.</p>
+</div></section>
+<section class="grid more"><a href="astra-games/rush.html#en"><strong>Tuk-Tuk Rush ↗</strong><span>My earlier game with Claude. Dodge Cairo traffic.</span></a><a href="astra-games/tiny.html"><strong>Tiny Cairo ↗</strong><span>Drag the sun down, then try the driver’s view.</span></a></section>
+</main><footer>© Ahmed Akram <a href="https://developers.openai.com/codex/">Get started with Codex ↗</a></footer>
+<script>
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click',async()=>{
+    const el=document.getElementById(button.dataset.copy)
+    const label=button.dataset.copy==='exact'?'Copy prompt':'Copy game prompt'
+    try{await navigator.clipboard.writeText(el.textContent);button.textContent='Copied ✓'}
+    catch{const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);button.textContent=document.execCommand('copy')?'Copied ✓':'Select and copy'}
+    setTimeout(()=>button.textContent=label,1700)
+  })
+}
+</script></body></html>

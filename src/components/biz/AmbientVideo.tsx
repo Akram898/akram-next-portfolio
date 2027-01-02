@@ -19,7 +19,8 @@ export default function AmbientVideo({
     const video = ref.current;
     if (!video) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduce.matches) {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (reduce.matches || connection?.saveData) {
       video.pause();
       return;
     }
@@ -41,7 +42,7 @@ export default function AmbientVideo({
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       aria-hidden
       tabIndex={-1}
     />

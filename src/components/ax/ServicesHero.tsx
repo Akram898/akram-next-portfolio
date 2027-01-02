@@ -48,25 +48,14 @@ export default function ServicesHero({ t }: { t: Copy }) {
       <IconField tiles={businessHeroTiles} px={sx} py={sy} warp={warpOrStill} className="sv-hero-field" />
 
       <motion.div className="sv-hero-copy" style={{ y: copyY, opacity: copyOpacity }}>
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {t.hero.title}
-        </motion.h1>
-        <motion.div
-          className="sv-hero-actions"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <h1>{t.hero.title}</h1>
+        <div className="sv-hero-actions">
           <a className="btn btn-wa" href={whatsappLink(t.hero.whatsappText)} target="_blank" rel="noreferrer">
             <WhatsAppIcon className="ax-ico" />
             {t.hero.primary}
           </a>
           <a className="btn btn-ghost" href="#services">{t.hero.secondary}</a>
-        </motion.div>
+        </div>
       </motion.div>
 
       <motion.p className="sv-hero-word" aria-hidden style={{ y: wordY }}>

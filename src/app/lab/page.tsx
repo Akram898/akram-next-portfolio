@@ -78,9 +78,9 @@ export default function LabPage() {
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <section className="page-hero lab-page-hero">
-          <p className="eyebrow">AI Lab / Open, runnable proof</p>
-          <h1>Ideas become<br /><span>working systems.</span></h1>
-          <p>Small scope. Serious execution. Every project exists to make one engineering capability undeniable.</p>
+          <p className="eyebrow">AI Lab / Open source</p>
+          <h1>AI projects<br /><span>you can run.</span></h1>
+          <p>Follow four agents through a task, test a prompt, or see what happens when a model starts to drift.</p>
           <div className="lab-hero-graph" aria-hidden>
             {Array.from({ length: 12 }, (_, index) => <i key={index} />)}
             <b /><b /><b />
@@ -92,9 +92,9 @@ export default function LabPage() {
             <div className="section-heading split">
               <div>
                 <p className="eyebrow">Current experiments</p>
-                <h2>Built to be run,<br />read, and tested.</h2>
+                <h2>Inside the lab.</h2>
               </div>
-              <p>Four compact systems, each its own public repo, three live on Vercel right now.</p>
+              <p>Open a demo or follow the setup instructions on GitHub.</p>
             </div>
           </Reveal>
 
@@ -103,7 +103,7 @@ export default function LabPage() {
               const tone = toneMap[lab.tone];
               return (
                 <Reveal key={lab.slug} delay={index * 0.05}>
-                  <article className={`lab-card lab-card-rich ${tone.card}`}>
+                  <article className={`lab-card-rich ${tone.card}`}>
 
                     {/* CSS preview panel */}
                     <div className={`lab-preview ${tone.preview}`} aria-hidden>
@@ -170,7 +170,7 @@ export default function LabPage() {
                 <p className="eyebrow">Project archive / Built over time</p>
                 <h2>Shipped before<br />the AI wave.</h2>
               </div>
-              <p>Selected public work from the path into senior engineering. Original interfaces, recast as a tactile project gallery.</p>
+              <p>Explore earlier web and mobile projects, with screenshots and links to the original work.</p>
             </div>
           </Reveal>
           <ProjectArchive />

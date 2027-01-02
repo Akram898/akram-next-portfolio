@@ -30,6 +30,8 @@ export type GuideMeta = {
   readingMinutes: number;
   tags: string[];
   tone: string;
+  cover?: string;
+  bilingual: boolean;
   video: GuideVideo | null;
   status: "live" | "draft";
 };
@@ -74,6 +76,8 @@ function parse(slug: string): Guide | null {
     readingMinutes: Number(data.readingMinutes ?? 5),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     tone: String(data.tone ?? "blue"),
+    cover: data.cover || undefined,
+    bilingual: html.includes('id="arabic"'),
     video: data.video?.url ? { platform: data.video.platform, url: data.video.url } : null,
     status: data.status === "live" ? "live" : "draft",
     html,
@@ -101,7 +105,7 @@ export function getAllGuides(): Guide[] {
     seen.set(key, g.slug);
   }
 
-  return guides.sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+  return guides.sort((a, b) => (b.publishedAt.localeCompare(a.publishedAt) || b.slug.localeCompare(a.slug)));
 }
 
 /** Includes drafts, so a draft is previewable at its URL but is not indexed or linked. */

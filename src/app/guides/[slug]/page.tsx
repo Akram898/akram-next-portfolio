@@ -29,11 +29,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: guide.summary,
       url,
       type: "article",
+      images: guide.cover ? [guide.cover] : undefined,
       publishedTime: guide.publishedAt || undefined,
       modifiedTime: guide.updatedAt || undefined,
     },
     twitter: {
       card: "summary_large_image",
+      images: guide.cover ? [guide.cover] : undefined,
       title: guide.title,
       description: guide.summary,
     },
@@ -51,6 +53,20 @@ export default async function GuidePage({ params }: Params) {
     <>
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
+        {guide.status === "live" && (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: guide.title,
+            description: guide.summary,
+            mainEntityOfPage: `${site.url}/guides/${guide.slug}`,
+            author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, url: site.url },
+            image: guide.cover ? `${site.url}${guide.cover}` : undefined,
+            inLanguage: guide.bilingual ? ["en", "ar"] : "en",
+            datePublished: guide.publishedAt || undefined,
+            dateModified: guide.updatedAt || undefined,
+          }).replace(/</g, "\\u003c") }} />
+        )}
         <article>
           <header className="guide-hero">
             <Link className="guide-back" href="/guides">
@@ -66,6 +82,7 @@ export default async function GuidePage({ params }: Params) {
             <p className="guide-lede">{guide.summary}</p>
 
             <div className="guide-meta">
+              <Link href="/portfolio" rel="author">Ahmed Akram</Link>
               <span>
                 <time dateTime={guide.publishedAt}>{guide.publishedAt}</time>
               </span>
@@ -109,7 +126,7 @@ export default async function GuidePage({ params }: Params) {
             <div className="guide-grid">
               {others.map((other, index) => (
                 <Reveal key={other.slug} delay={index * 0.05}>
-                  <Link href={`/guides/${other.slug}`} className="guide-card lab-card-blue">
+                  <Link href={`/guides/${other.slug}`} prefetch={false} className="guide-card lab-card-blue">
                     <header className="guide-card-head">
                       <span className="guide-card-kw">{other.keyword}</span>
                       <span className="guide-card-time">{other.readingMinutes} min read</span>

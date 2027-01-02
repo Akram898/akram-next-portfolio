@@ -236,7 +236,7 @@ export default function IconGalaxyHero({ t }: { t: PortfolioCopy }) {
                 alt=""
                 placeholder="blur"
                 sizes="(max-width: 760px) 58px, 76px"
-                priority
+                preload
               />
             </span>
             <h1>{t.hero.name}</h1>
