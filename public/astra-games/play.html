@@ -3,7 +3,7 @@
 <style>
 @font-face{font-family:Race;src:url(orbitron.woff2)}
 *{box-sizing:border-box}body{margin:0;background:#271445;color:#fff7dd;font: bold 14px Arial;overflow:hidden;touch-action:none;user-select:none}canvas{position:absolute;inset:0;z-index:-2}body:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#22073261,transparent 60%),linear-gradient(0deg,#13062c77,transparent 22%);pointer-events:none}
-header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between}header{top:4%}footer{bottom:4%}small,header,footer,#tag{font:bold 12px Consolas,monospace;letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 5px #28134c}button{cursor:pointer;color:inherit;background:#24134466;border:1px solid #fff7dd80;border-radius:99px;font:inherit;letter-spacing:inherit;padding:12px 18px}button:hover{background:#42235a}main{position:absolute;left:8%;top:49%;transform:translateY(-50%)}h1{font: min(14vw,21vh)/.82 Race;letter-spacing:-.035em;transform:skew(-13deg);margin: .12em 0 .22em -.025em;text-shadow:0 .035em #fc584a,0 .07em #7e255b,0 .09em .1em #340d4755}h1 span{color:#ffdb56}#go{display:block;margin-top:29px;font:18px Race;letter-spacing:1px;background:#ffe054;color:#27113f;border:none;box-shadow:0 5px #ec5748;border-radius:5px;padding:18px 36px;transform:skew(-10deg)}#go:hover{background:white;translate:0 -3px}p{font-size:clamp(15px,1.3vw,21px);text-shadow:0 2px 4px #27113f;line-height:1.55;margin:0}#tag{margin-left:6%;letter-spacing:4px}b{font:18px Race}#hud{position:absolute;left:5%;top:5%;text-shadow:0 2px 6px #35174b}#hud b{display:block;font-size:32px}#pop{position:absolute;top:23%;width:100%;text-align:center;font:italic 28px Race;text-shadow:0 3px #9f275d;pointer-events:none}#brand{font:italic 15px Race}em{color:#ffda52}#pause{margin-right:8px} [hidden]{display:none!important}
+header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between}header{top:4%}footer{bottom:4%}small,header,footer,#tag{font:bold 12px Consolas,monospace;letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 5px #28134c}button{cursor:pointer;color:inherit;background:#24134466;border:1px solid #fff7dd80;border-radius:99px;font:inherit;letter-spacing:inherit;padding:12px 18px}button:hover{background:#42235a}main{position:absolute;left:8%;top:49%;transform:translateY(-50%)}h1{font: min(14vw,21vh)/.82 Race;letter-spacing:-.035em;transform:skew(-13deg);margin: .12em 0 .22em -.025em;text-shadow:0 .035em #fc584a,0 .07em #7e255b,0 .09em .1em #340d4755}h1 span{color:#ffdb56}#go{display:block;margin-top:29px;font:18px Race;letter-spacing:1px;background:#ffe054;color:#27113f;border:none;box-shadow:0 5px #ec5748;border-radius:5px;padding:18px 36px;transform:skew(-10deg)}#go:disabled{cursor:progress;opacity:.8}#go:enabled:hover{background:white;translate:0 -3px}p{font-size:clamp(15px,1.3vw,21px);text-shadow:0 2px 4px #27113f;line-height:1.55;margin:0}#tag{margin-left:6%;letter-spacing:4px}b{font:18px Race}#hud{position:absolute;left:5%;top:5%;text-shadow:0 2px 6px #35174b}#hud b{display:block;font-size:32px}#pop{position:absolute;top:23%;width:100%;text-align:center;font:italic 28px Race;text-shadow:0 3px #9f275d;pointer-events:none}#brand{font:italic 15px Race}em{color:#ffda52}#pause{margin-right:8px} [hidden]{display:none!important}
 @media(max-aspect-ratio:1/1){main{top:32%;left:7%}h1{font-size:17vw}#go{font-size:14px;margin-top:16px;padding:14px 22px}footer,header,#tag{font-size:10px;letter-spacing:1px}header{justify-content:flex-end}#brand{margin-right:auto}#brand{font-size:11px}#hud b{font-size:21px}p{font-size:14px}button{padding:10px}footer{gap:15px}#record{text-align:right}}
 #modes:not([hidden]){display:flex;gap:8px;margin-top:14px}
 #modes a{color:inherit;background:#271445cc;text-decoration:none;padding:12px;border-radius:6px;border:1px solid #ffffff70}
@@ -12,14 +12,23 @@ header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center
 @media(max-aspect-ratio:1/1){main{top:42%}#hud{top:12%}#modes a{font-size:13px}}
 @media(max-height:570px){main{top:49%}h1{font-size:13vh}#go{padding:10px 20px;margin-top:10px;font-size:14px}#modes{margin-top:6px}#modes a{padding:6px 10px;font-size:12px}#brand,#tag,footer{font-size:10px}header button{padding:8px}#hud{top:16%}}
 </style>
-<header><a id=brand href="/games">‹ ALL GAMES</a><div><button id=pause hidden>II PAUSE</button><button id=sound>SOUND OFF</button></div></header>
-<main id=menu><div id=tag>01 &nbsp; / &nbsp; SUNSET SPRINT</div><h1 id=logo>SUN<br><span>SKIP</span></h1><p id=desc>Race the clock. Each ring buys you time.</p><nav id="modes" aria-label="Starting time"><a href="?mode=short">Sprint · 15s</a><a href="?mode=long">Long run · 60s</a></nav><button id=go>START RUN &nbsp;❯❯</button></main>
+<header><a id=brand href="/games">‹ ALL GAMES</a><div><button id=pause hidden>II PAUSE</button><button id=sound disabled>SOUND OFF</button></div></header>
+<main id=menu><div id=tag>01 &nbsp; / &nbsp; SUNSET SPRINT</div><h1 id=logo>SUN<br><span>SKIP</span></h1><p id=desc>Race the clock. Each ring buys you time.</p><nav id="modes" aria-label="Starting time"><a href="?mode=short">Sprint · 15s</a><a href="?mode=long">Long run · 60s</a></nav><button id=go disabled aria-live="polite">LOADING…</button></main>
 <div id=hud hidden><small>Time left</small><b id=timer></b><br><small>Rings</small><b id=score></b></div><div id=pop></div>
 <footer><div>← → &nbsp; / &nbsp; A D &nbsp; OR DRAG TO STEER</div><div id=record></div></footer>
+<script>
+window.addEventListener('error',event=>{
+  if(event.target instanceof HTMLScriptElement){
+    document.getElementById('desc').textContent='The game could not load. Check your connection and reload.'
+    document.getElementById('go').hidden=true
+  }
+},true)
+</script>
 <script src="three.min.js"></script>
 <script>
 const $=s=>document.getElementById(s)
 let r
+if(!window.THREE)throw new Error('Missing 3D library')
 try { r=new THREE.WebGLRenderer({antialias:true}) }
 catch (error) {
   $('desc').textContent='Enable WebGL in your browser to play.'
@@ -155,6 +164,8 @@ let mobile=A<1,range=mobile?Math.max(13,7.6/A):12
 boat.position.set(x,.08+Math.sin(t*6)*.048,-12);boat.rotation.set(.042+.015*Math.sin(t*4),-.034*v*(1-blend)-.71*blend,.015*v*(1-blend)+.035*Math.sin(t*2))
 cam.position.set(x*(1-.14*(1-blend))-blend*range*A*(mobile?.12:.18),range*(mobile?.27:.305),range-12)
 foam(t);r.render(sc,cam)}
+$('go').textContent='START RUN  ❯❯'
+$('go').disabled=$('sound').disabled=false
 requestAnimationFrame(frame)
 </script></html>
 
